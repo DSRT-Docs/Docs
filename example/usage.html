@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graphics Engine Demo</title>
+    <style>
+        body { margin: 0; padding: 0; overflow: hidden; }
+        canvas { display: block; width: 100vw; height: 100vh; }
+    </style>
+</head>
+<body>
+    <canvas id="renderCanvas"></canvas>
+    
+    <script type="module">
+        import { GraphicsEngine } from './dist/engine.js';
+        
+        const canvas = document.getElementById('renderCanvas');
+        const engine = new GraphicsEngine(canvas);
+        
+        async function init() {
+            await engine.initialize();
+            engine.start();
+        }
+        
+        init().catch(console.error);
+    </script>
+</body>
+</html>
