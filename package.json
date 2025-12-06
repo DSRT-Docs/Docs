@@ -1,15 +1,32 @@
 {
-  "name": "graphics-engine-js",
+  "name": "docs-engine-js",
   "version": "0.1.0",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./math": {
+      "import": "./dist/math/index.js",
+      "types": "./dist/math/index.d.ts"
+    },
+    "./webgl": {
+      "import": "./dist/webgl/index.js",
+      "types": "./dist/webgl/index.d.ts"
+    }
+  },
   "scripts": {
-    "dev": "webpack serve --mode development",
-    "build": "webpack --mode production",
-    "build:lib": "tsc",
+    "dev": "webpack serve --mode development --open",
+    "build": "npm run build:types && npm run build:js",
+    "build:types": "tsc --project tsconfig.build.json",
+    "build:js": "webpack --mode production",
     "test": "jest",
-    "lint": "eslint src/**/*.ts"
+    "lint": "eslint src/**/*.ts",
+    "docs": "typedoc --out docs src/index.ts",
+    "prepublishOnly": "npm run build && npm test"
   },
   "devDependencies": {
     "typescript": "^5.0.0",
@@ -20,7 +37,13 @@
     "@typescript-eslint/eslint-plugin": "^6.0.0",
     "@typescript-eslint/parser": "^6.0.0",
     "jest": "^29.0.0",
-    "ts-jest": "^29.0.0"
+    "ts-jest": "^29.0.0",
+    "typedoc": "^0.24.0"
   },
-  "keywords": ["graphics", "webgl", "webgpu", "3d", "2d"]
+  "keywords": ["graphics", "webgl", "webgpu", "3d", "2d", "engine"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://https://github.com/Bayuu7/Docs/graphics-engine-js"
+  }
 }
