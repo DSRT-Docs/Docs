@@ -220,7 +220,7 @@ These examples are released under the MIT License. See LICENSE file for details.
 
 ---
 
-## appy Coding! 🎮✨
+## Happy Coding! 🎮✨
 
 ```
 
