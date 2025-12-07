@@ -76,8 +76,8 @@ Physics simulation examples.
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/your-username/dsrt.git
-   cd dsrt
+   git clone https://github.com/Bayuu7/Docs/Docs.git
+   cd Docs
 ```
 
 1. Install dependencies:
