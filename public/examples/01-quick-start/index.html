@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSRT Quick Start Example</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        #app { width: 100vw; height: 100vh; background: #f0f0f0; }
+        .controls {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            z-index: 1000;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button:hover { background: #45a049; }
+        .info {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            max-width: 400px;
+        }
+    </style>
+</head>
+<body>
+    <div id="app"></div>
+    
+    <div class="controls">
+        <h3>DSRT Quick Start</h3>
+        <button onclick="addCube()">Add Cube</button>
+        <button onclick="addSphere()">Add Sphere</button>
+        <button onclick="changeColor()">Change Color</button>
+        <button onclick="toggleRotation()">Toggle Rotation</button>
+        <button onclick="resetScene()">Reset Scene</button>
+    </div>
+    
+    <div class="info">
+        <h4>🎮 Controls:</h4>
+        <p>• Click buttons to interact</p>
+        <p>• Drag to rotate view</p>
+        <p>• Scroll to zoom</p>
+        <p>• Arrow keys to move cube</p>
+    </div>
+
+    <!-- Import DSRT from root (adjust path as needed) -->
+    <script type="module">
+        // Adjust this path based on your project structure
+        import DSRT from '../../DSRT.js';
+        
+        let app;
+        let cube;
+        let isRotating = true;
+        
+        async function init() {
+            console.log('🚀 Initializing DSRT Quick Start...');
+            
+            // Initialize DSRT engine
+            app = await DSRT.init({
+                container: '#app',
+                renderer: 'webgl',
+                antialias: true,
+                logging: { level: 'info' }
+            });
+            
+            // Create a default scene with lighting
+            const scene = DSRT.createDemoScene({
+                showGrid: true,
+                showAxes: true
+            });
+            
+            // Create a cube
+            cube = DSRT.createCube({
+                size: 1,
+                color: 0xff0000,
+                position: new DSRT.Vec3(0, 0.5, 0)
+            });
+            
+            // Add objects to scene
+            scene.add(cube);
+            
+            // Set the scene
+            app.scene = scene;
+            
+            // Position camera
+            app.camera.position.set(3, 3, 5);
+            app.camera.lookAt(new DSRT.Vec3(0, 0, 0));
+            
+            // Add ambient light
+            const ambientLight = new DSRT.AmbientLight(0x404040);
+            scene.add(ambientLight);
+            
+            // Add directional light
+            const directionalLight = new DSRT.DirectionalLight(0xffffff, 0.8);
+            directionalLight.position.set(5, 10, 7);
+            scene.add(directionalLight);
+            
+            // Animation loop
+            app.on('frame', ({ delta }) => {
+                if (isRotating && cube) {
+                    cube.rotation.x += delta;
+                    cube.rotation.y += delta * 0.5;
+                }
+            });
+            
+            // Keyboard controls
+            app.on('keydown', (event) => {
+                if (!cube) return;
+                
+                switch (event.key) {
+                    case 'ArrowUp':
+                        cube.position.y += 0.1;
+                        break;
+                    case 'ArrowDown':
+                        cube.position.y -= 0.1;
+                        break;
+                    case 'ArrowLeft':
+                        cube.position.x -= 0.1;
+                        break;
+                    case 'ArrowRight':
+                        cube.position.x += 0.1;
+                        break;
+                }
+            });
+            
+            console.log('✅ Quick Start Example Ready!');
+        }
+        
+        // UI Functions
+        function addCube() {
+            if (!app) return;
+            
+            const newCube = DSRT.createCube({
+                size: 0.5 + Math.random() * 0.5,
+                color: Math.random() * 0xffffff,
+                position: new DSRT.Vec3(
+                    (Math.random() - 0.5) * 4,
+                    Math.random() * 2,
+                    (Math.random() - 0.5) * 4
+                )
+            });
+            
+            app.add(newCube);
+            console.log('Added new cube');
+        }
+        
+        function addSphere() {
+            if (!app) return;
+            
+            const sphere = DSRT.createSphere({
+                radius: 0.3 + Math.random() * 0.4,
+                color: Math.random() * 0xffffff,
+                position: new DSRT.Vec3(
+                    (Math.random() - 0.5) * 4,
+                    Math.random() * 2,
+                    (Math.random() - 0.5) * 4
+                )
+            });
+            
+            app.add(sphere);
+            console.log('Added new sphere');
+        }
+        
+        function changeColor() {
+            if (!cube) return;
+            
+            // Change cube material color
+            if (cube.material && cube.material.color) {
+                cube.material.color.setHex(Math.random() * 0xffffff);
+            }
+            
+            console.log('Changed cube color');
+        }
+        
+        function toggleRotation() {
+            isRotating = !isRotating;
+            console.log(isRotating ? 'Rotation: ON' : 'Rotation: OFF');
+        }
+        
+        function resetScene() {
+            if (!app) return;
+            
+            // Remove all objects except camera and lights
+            const scene = app.scene;
+            const toRemove = [];
+            
+            scene.traverse((object) => {
+                if (object !== scene && 
+                    object !== app.camera && 
+                    object.type !== 'Light') {
+                    toRemove.push(object);
+                }
+            });
+            
+            toRemove.forEach(obj => scene.remove(obj));
+            
+            // Re-add initial cube
+            cube = DSRT.createCube({
+                size: 1,
+                color: 0xff0000,
+                position: new DSRT.Vec3(0, 0.5, 0)
+            });
+            
+            scene.add(cube);
+            console.log('Scene reset');
+        }
+        
+        // Initialize when page loads
+        window.addEventListener('DOMContentLoaded', init);
+        
+        // Make functions available globally
+        window.addCube = addCube;
+        window.addSphere = addSphere;
+        window.changeColor = changeColor;
+        window.toggleRotation = toggleRotation;
+        window.resetScene = resetScene;
+    </script>
+</body>
+</html>
