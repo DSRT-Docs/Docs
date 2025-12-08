@@ -47,4 +47,14 @@ export * from '../../../CORE_ENGINE/GEOMETRY_SYSTEM/OPERATIONS/ComputeBounds.js'
 export * from '../../../CORE_ENGINE/GEOMETRY_SYSTEM/OPERATIONS/ComputeCentroid.js';
 export * from '../../../CORE_ENGINE/GEOMETRY_SYSTEM/OPERATIONS/CenterGeometry.js';
 export * from '../../../CORE_ENGINE/GEOMETRY_SYSTEM/OPERATIONS/NormalizeGeometry.js';
-export * from '../../../CORE_ENGINE/GEOMETRY_SYSTEM/OPERATIONS
+export * from '../../../CORE_ENGINE/GEOMETRY_SYSTEM/OPERATIONS/GeometryOpsUtils.js';
+
+// GENERATORS
+export * from '../../../CORE_ENGINE/GEOMETRY_SYSTEM/GENERATORS/PlaneGenerator.js';
+export * from '../../../CORE_ENGINE/GEOMETRY_SYSTEM/GENERATORS/BoxGenerator.js';
+export * from '../../../CORE_ENGINE/GEOMETRY_SYSTEM/GENERATORS/SphereGenerator.js';
+export * from '../../../CORE_ENGINE/GEOMETRY_SYSTEM/GENERATORS/CylinderGenerator.js';
+export * from '../../../CORE_ENGINE/GEOMETRY_SYSTEM/GENERATORS/TorusGenerator.js';
+export * from '../../../CORE_ENGINE/GEOMETRY_SYSTEM/GENERATORS/IcoSphereGenerator.js';
+export * from '../../../CORE_ENGINE/GEOMETRY_SYSTEM/GENERATORS/UVSphereGenerator.js';
+export * from '../../../CORE_ENGINE/GEOMETRY_SYSTEM/GENERATORS/GeneratorUtils.js';
