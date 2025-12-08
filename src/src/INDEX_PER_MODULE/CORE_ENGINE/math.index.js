@@ -1,5 +1,5 @@
 // FILE: src/INDEX_PER_MODULE/CORE_ENGINE/math.index.js
-// ====================================================
+
 // CONSTANTS
 export { default as MathConstants } from '../../CORE_ENGINE/MATH_SYSTEM/CONSTANTS/MathConstants.js';
 export { default as NumericConstants } from '../../CORE_ENGINE/MATH_SYSTEM/CONSTANTS/NumericConstants.js';
