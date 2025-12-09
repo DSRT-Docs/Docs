@@ -1,0 +1,43 @@
+{
+  "name": "dsrt-engine",
+  "version": "1.0.0",
+  "description": "DSRT Engine - Powerful, Modular, Simple Game Development Framework",
+  "main": "dist/dsrt-engine.umd.js",
+  "module": "dist/dsrt-engine.esm.js",
+  
+  "scripts": {
+    "build": "npm run build:brand && npm run build:prod",
+    "build:brand": "node scripts/brand-injector.js",
+    "brand:inject": "node scripts/brand-injector.js",
+    "brand:verify": "node scripts/brand-verifier.js",
+    "brand:report": "node scripts/brand-reporter.js"
+  },
+  
+  "brand": {
+    "name": "DSRT Engine",
+    "tagline": "Powerful. Modular. Simple.",
+    "logo": "assets/logo.png",
+    "colors": {
+      "primary": "#4F46E5",
+      "secondary": "#7C3AED",
+      "accent": "#10B981"
+    },
+    "slogan": "Build Games, Not Engines",
+    "website": "https://dsrt-engine.dev",
+    "docs": "https://docs.dsrt-engine.dev",
+    "repo": "https://github.com/dsrt-engine/dsrt-engine",
+    "license": "MIT",
+    "copyright": "Copyright © 2024 DSRT Engine Team"
+  },
+  
+  "files": [
+    "dist",
+    "src",
+    "types",
+    "brand",
+    "scripts/brand-*",
+    "README.md",
+    "LICENSE",
+    "BRANDING.md"
+  ]
+}
