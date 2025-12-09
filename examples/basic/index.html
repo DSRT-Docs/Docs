@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DSRT Engine - Basic Example</title>
+    <style>canvas { border: 1px solid #000; }</style>
+</head>
+<body>
+    <canvas id="gameCanvas" width="800" height="600"></canvas>
+    <script type="module">
+        import Engine from '../../src/index.js';
+        
+        const engine = new Engine({
+            canvas: '#gameCanvas',
+            width: 800,
+            height: 600
+        });
+        
+        engine.start();
+    </script>
+</body>
+</html>
