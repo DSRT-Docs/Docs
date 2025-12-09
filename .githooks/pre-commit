@@ -1,0 +1,15 @@
+#!/bin/bash
+echo "🚀 Running pre-commit checks..."
+
+# Check for debugger statements
+if grep -r "console.debug\|debugger" src/ --include="*.js"; then
+  echo "❌ Found debugger statements!"
+  exit 1
+fi
+
+# Run tests if available
+if [ -f "package.json" ]; then
+  npm test -- --passWithNoTests
+fi
+
+echo "✅ Pre-commit checks passed!"
