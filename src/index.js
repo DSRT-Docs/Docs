@@ -1,6 +1,5 @@
-// DSRT Engine - Main Entry Point
-export * from './core/engine.js';
-export * from './core/scene.js';
-export * from './components/transform.js';
-
-console.log('🚀 DSRT Engine loaded successfully!');
+// src/index.js - Ensure correct exports
+export { Engine } from './core/engine.js';
+export { Scene } from './core/scene.js';
+export { Entity } from './core/entity.js';
+export { Transform } from './components/transform.js';
