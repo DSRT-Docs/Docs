@@ -28,68 +28,45 @@ yarn add dsrt-3d-engine
 
 ```javascript
 // Basic 3D scene
-import { Engine3D } from 'dsrt-3d-engine/3d';
+# Quantum Engine
 
-// Or import specific modules
-import { Vector3, Matrix4 } from 'dsrt-3d-engine/math';
-import { WebGLRenderer } from 'dsrt-3d-engine/renderer';
-```
+A modern, modular game engine for the web.
 
-📚 Documentation
-
-· Getting Started
-· API Reference
-· Examples
-· Tutorials
-
-🛠️ Development
+## Installation
 
 ```bash
-# Clone the repository
-git clone https://github.com/yourusername/DSRT-3D-Engine.git
-cd DSRT-3D-Engine
-
-# Install dependencies
-npm install
-
-# Run tests
-npm test
-
-# Build the engine
-npm run build
-
-# Start development server
-npm run dev
+npm install quantum-engine
 ```
 
-🤝 Contributing
+## Quick Start
 
-We welcome contributions! Please read our Contributing Guide.
+```javascript
+import { Engine, Scene, Vector3, Mesh } from 'quantum-engine';
 
-📄 License
+// Create engine
+const engine = new Engine({
+  canvas: document.getElementById('game'),
+  width: 800,
+  height: 600
+});
 
-MIT License - see LICENSE for details.
+// Create scene
+const scene = new Scene();
 
-🌟 Show Your Support
+// Create mesh
+const mesh = new Mesh();
+mesh.setPosition(0, 0, 0);
 
-Give a ⭐️ if this project helped you!
+// Add to scene
+scene.add(mesh);
 
-📞 Contact
-
-· GitHub Issues: Report bugs or request features
-· Discord: Join our community
-· Twitter: @yourhandle
-
+// Start engine
+engine.start();
 ```
 
-## **📊 BADGES UNTUK README**
+## Features
 
-Tambahkan di README.md:
-```markdown
-![GitHub stars](https://img.shields.io/github/stars/yourusername/DSRT-3D-Engine?style=social)
-![GitHub forks](https://img.shields.io/github/forks/yourusername/DSRT-3D-Engine?style=social)
-![GitHub issues](https://img.shields.io/github/issues/yourusername/DSRT-3D-Engine)
-![GitHub pull requests](https://img.shields.io/github/issues-pr/yourusername/DSRT-3D-Engine)
-![npm downloads](https://img.shields.io/npm/dm/dsrt-3d-engine)
-![Bundle size](https://img.shields.io/bundlephobia/minzip/dsrt-3d-engine)
-```
+· 🎮 Full game engine with renderer, physics, audio
+· 📦 Modular architecture
+· 🚀 Performance optimized
+· 🔧 Extensible design
