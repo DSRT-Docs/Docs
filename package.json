@@ -1,43 +1,63 @@
 {
-  "name": "dsrt-engine",
+  "name": "@dsrt-docs/dsrt-engine",
   "version": "1.0.0",
-  "description": "DSRT Engine - Powerful, Modular, Simple Game Development Framework",
-  "main": "dist/dsrt-engine.umd.js",
+  "description": "A modern game development framework for the web",
+  "main": "dist/dsrt-engine.min.js",
   "module": "dist/dsrt-engine.esm.js",
-  
+  "types": "dist/types/index.d.ts",
   "scripts": {
-    "build": "npm run build:brand && npm run build:prod",
-    "build:brand": "node scripts/brand-injector.js",
-    "brand:inject": "node scripts/brand-injector.js",
-    "brand:verify": "node scripts/brand-verifier.js",
-    "brand:report": "node scripts/brand-reporter.js"
+    "dev": "webpack serve --config webpack.config.dev.js",
+    "build": "npm run build:core && npm run build:extensions",
+    "build:core": "webpack --config webpack.config.prod.js",
+    "build:dev": "webpack --config webpack.config.dev.js",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "lint": "eslint src/**/*.js",
+    "format": "prettier --write \"src/**/*.js\"",
+    "docs": "jsdoc -c jsdoc.config.json",
+    "serve:examples": "http-server examples -p 8080",
+    "prepublishOnly": "npm run build && npm test"
   },
-  
-  "brand": {
-    "name": "DSRT Engine",
-    "tagline": "Powerful. Modular. Simple.",
-    "logo": "assets/logo.png",
-    "colors": {
-      "primary": "#4F46E5",
-      "secondary": "#7C3AED",
-      "accent": "#10B981"
-    },
-    "slogan": "Build Games, Not Engines",
-    "website": "https://dsrt-engine.dev",
-    "docs": "https://docs.dsrt-engine.dev",
-    "repo": "https://github.com/dsrt-engine/dsrt-engine",
-    "license": "MIT",
-    "copyright": "Copyright © 2024 DSRT Engine Team"
+  "keywords": [
+    "game-engine",
+    "webgl",
+    "ecs",
+    "javascript",
+    "typescript",
+    "webgpu"
+  ],
+  "author": "DSRT Engine Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DSRT-Docs/dsrt-engine.git"
   },
-  
+  "homepage": "https://dsrt-docs.github.io/dsrt-engine/",
+  "bugs": {
+    "url": "https://github.com/DSRT-Docs/dsrt-engine/issues"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.20.0",
+    "@babel/preset-env": "^7.20.0",
+    "@types/jest": "^29.2.0",
+    "babel-loader": "^9.1.0",
+    "eslint": "^8.28.0",
+    "jest": "^29.3.0",
+    "prettier": "^2.8.0",
+    "terser-webpack-plugin": "^5.3.6",
+    "webpack": "^5.75.0",
+    "webpack-cli": "^5.0.0",
+    "webpack-dev-server": "^4.11.0"
+  },
   "files": [
     "dist",
     "src",
-    "types",
-    "brand",
-    "scripts/brand-*",
     "README.md",
-    "LICENSE",
-    "BRANDING.md"
-  ]
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
 }
